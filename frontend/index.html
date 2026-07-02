@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redrob Intelligent Candidate Discovery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Intelligent Candidate Discovery & Ranking Portal</h1>
+            <p class="subtitle">Founding Team Matcher — Senior AI Engineer</p>
+        </header>
+
+        <main>
+            <!-- Stage 1: Upload Job Description & Candidate DB -->
+            <section class="upload-section card">
+                <h2>1. Setup Discovery Parameters</h2>
+                <div class="form-group">
+                    <label for="jd-upload">Job Description (.docx):</label>
+                    <input type="file" id="jd-upload" accept=".docx">
+                </div>
+                <div class="form-group">
+                    <label for="candidates-upload">Candidates DB (.jsonl/.jsonl.gz):</label>
+                    <input type="file" id="candidates-upload" accept=".jsonl,.gz">
+                </div>
+                <button id="run-ranking-btn" class="btn btn-primary">Start Candidate Discovery</button>
+            </section>
+
+            <!-- Stage 2: Ranked Results -->
+            <section class="results-section card hidden" id="results-card">
+                <h2>2. Discovered Candidates (Top 100)</h2>
+                <div class="results-table-container">
+                    <table id="candidate-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Candidate ID</th>
+                                <th>Name</th>
+                                <th>Experience</th>
+                                <th>Match Score</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dynamically populated -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Stage 3: Explainability and Profile View -->
+            <section class="explainability-section card hidden" id="detail-card">
+                <h2>3. Match Insights & Explainability</h2>
+                <div class="detail-grid">
+                    <div class="profile-details">
+                        <h3>Candidate Profile</h3>
+                        <p><strong>Name:</strong> <span id="candidate-name">-</span></p>
+                        <p><strong>Title:</strong> <span id="candidate-title">-</span></p>
+                        <p><strong>Experience:</strong> <span id="candidate-experience">-</span> yrs</p>
+                        <p><strong>Location:</strong> <span id="candidate-location">-</span></p>
+                        <p><strong>Product Background Score:</strong> <span id="candidate-product">-</span></p>
+                    </div>
+                    <div class="match-reasons">
+                        <h3>Grounded Reasoning</h3>
+                        <p id="candidate-reasoning" class="reasoning-text">-</p>
+                        <h3>Feature Breakdown</h3>
+                        <ul id="feature-list">
+                            <!-- Feature bars populated here -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
